@@ -33,7 +33,8 @@ public class MixinRollManager {
 
         try {
             Movement movement = Movement.get(player);
-            if (movement instanceof PlayerMovement playerMovement && (playerMovement.stamina().isDepleted() || playerMovement.stamina().stamina() < totalCost)) {
+            if (movement instanceof PlayerMovement playerMovement && (playerMovement.stamina().isDepleted() ||
+                    (BPAddonConfig.preventActionsWhenLowStamina() && playerMovement.stamina().stamina() < totalCost))) {
                 cir.setReturnValue(false); // Prevent rolling
             }
         } catch (Exception e) {

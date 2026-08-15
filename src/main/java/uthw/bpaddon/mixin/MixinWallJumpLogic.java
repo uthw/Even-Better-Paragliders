@@ -32,7 +32,8 @@ public class MixinWallJumpLogic {
         try {
             Movement movement = Movement.get(pl);
 
-            if (movement instanceof PlayerMovement playerMovement && (playerMovement.stamina().isDepleted() || playerMovement.stamina().stamina() < totalCost)) {
+            if (movement instanceof PlayerMovement playerMovement && (playerMovement.stamina().isDepleted() ||
+                    (BPAddonConfig.preventActionsWhenLowStamina() && playerMovement.stamina().stamina() < totalCost))) {
                 ci.cancel();
             }
         } catch (Exception e) {

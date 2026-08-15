@@ -10,6 +10,7 @@ public class BPAddonConfig {
     public static final ForgeConfigSpec.BooleanValue PARRIES_COST_ZERO_STAMINA;
     public static final ForgeConfigSpec.IntValue STAMINA_RECOVERY_DELAY;
     public static final ForgeConfigSpec.BooleanValue CAP_BLOCK_STAMINA_COST;
+    public static final ForgeConfigSpec.BooleanValue PREVENT_ACTIONS_WHEN_LOW_STAMINA;
 
     public static final ForgeConfigSpec.DoubleValue WALL_JUMP_COST;
 
@@ -43,6 +44,10 @@ public class BPAddonConfig {
     private static final ForgeConfigSpec.DoubleValue FIST_COST;
 
     private static final ForgeConfigSpec.DoubleValue THROWN_WEAPON_COST;
+
+    public static boolean preventActionsWhenLowStamina() {
+        return PREVENT_ACTIONS_WHEN_LOW_STAMINA.get();
+    }
 
     public static int staminaRecoveryDelay() {
         return STAMINA_RECOVERY_DELAY.get();
@@ -187,6 +192,11 @@ public class BPAddonConfig {
                 .comment("If true, the stamina cost for blocking a single attack is capped at the amount of stamina remaining.",
                         "Disabling this feature will result in players being out of stamina for a long time after blocking powerful attacks.")
                 .define("cap_block_stamina_cost", true);
+
+        PREVENT_ACTIONS_WHEN_LOW_STAMINA = BUILDER
+                .comment("If true, players will be prevented from dodging and wall jumping when they do not have enough stamina.",
+                        "Otherwise, doing these actions with low stamina will drain their remaining stamina and make them exhausted.")
+                .define("prevent_actions_when_low_stamina", false);
 
         BUILDER.pop();
 

@@ -9,7 +9,8 @@
     "MixinBPBotWStamina",
     "MixinCalculateStaminaUtils",
     "MixinCalculateStaminaUtilsShield",
-    "MixinMessageWallJump"
+    "MixinMessageWallJump",
+    "MixinRat"
   ],
   "client": [
     "MixinRollManager",

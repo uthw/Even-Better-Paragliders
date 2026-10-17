@@ -37,6 +37,10 @@ public class BPAddonMixinPlugin implements IMixinConfigPlugin {
             return LoadingModList.get().getModFileById("combatroll") != null;
         }
 
+        if (mixinClassName.contains("MixinRat")) {
+            return LoadingModList.get().getModFileById("caverns_and_chasms") != null;
+        }
+
         return true;
     }
 

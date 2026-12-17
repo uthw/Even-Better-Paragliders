@@ -9,8 +9,10 @@
     "MixinBPBotWStamina",
     "MixinCalculateStaminaUtils",
     "MixinCalculateStaminaUtilsShield",
-    "MixinMessageWallJump",
-    "MixinRat"
+    "MixinFTFClimateSamplerSpawn",
+    "MixinFTFClimateSpawnFinder",
+    "MixinFTFPresetNoiseGeneratorSettings",
+    "MixinMessageWallJump"
   ],
   "client": [
     "MixinRollManager",

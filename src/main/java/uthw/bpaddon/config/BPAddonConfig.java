@@ -16,6 +16,11 @@ public class BPAddonConfig {
 
     public static final ForgeConfigSpec.DoubleValue DODGE_ROLL_COST;
 
+    public static final ForgeConfigSpec.BooleanValue FORCE_TEMPERATE_SPAWN;
+    public static final ForgeConfigSpec.DoubleValue TEMPERATE_MIN_TEMPERATURE;
+    public static final ForgeConfigSpec.DoubleValue TEMPERATE_MAX_TEMPERATURE;
+    public static final ForgeConfigSpec.BooleanValue OVERRIDE_USER_SELECTED_SPAWN;
+
     private static final ForgeConfigSpec.DoubleValue DEFAULT_BASE_COST;
     private static final ForgeConfigSpec.DoubleValue HAMMER_COST;
     private static final ForgeConfigSpec.DoubleValue ANCHOR_COST;
@@ -169,6 +174,22 @@ public class BPAddonConfig {
         return THROWN_WEAPON_COST.get();
     }
 
+    public static boolean forceTemperateSpawn() {
+        return SPEC.isLoaded() ? FORCE_TEMPERATE_SPAWN.get() : true;
+    }
+
+    public static double temperateMinTemperature() {
+        return SPEC.isLoaded() ? TEMPERATE_MIN_TEMPERATURE.get() : -0.15;
+    }
+
+    public static double temperateMaxTemperature() {
+        return SPEC.isLoaded() ? TEMPERATE_MAX_TEMPERATURE.get() : 0.20;
+    }
+
+    public static boolean overrideUserSelectedSpawn() {
+        return SPEC.isLoaded() ? OVERRIDE_USER_SELECTED_SPAWN.get() : false;
+    }
+
     static {
         BUILDER.comment("Due to how Better Paragliders calculates stamina costs, the numbers you enter in this file will not match up with with the numbers in Paragliders's server config.",
                 "The actual cost will be n(n+1)/2, where n is the value you enter in this config. Note that this formula grows exponentially.",
@@ -253,6 +274,29 @@ public class BPAddonConfig {
         DODGE_ROLL_COST = BUILDER.comment("The stamina cost for performing a dodge roll. Using a value of 0 will disable this integration.")
                 .comment("If you use this feature, consider lowering the cooldown in Combat Roll's server config so stamina becomes the main limiting factor.")
                 .defineInRange("dodge_roll_cost", 30.0, 0.0, 999.0);
+
+        BUILDER.pop();
+
+        BUILDER.push("FreeTerraForged Integration");
+        FORCE_TEMPERATE_SPAWN = BUILDER
+                .comment("If true, overrides FreeTerraForged's default spawn selection to instead choose a spawn point in a biome within the specified temperature range.")
+                .define("force_temperate_spawn", true);
+
+        TEMPERATE_MIN_TEMPERATURE = BUILDER
+                .comment("Minimum climate temperature parameter for FreeTerraForged spawn biomes (-1.0 to 1.0).",
+                        "Default -0.15 is the lower bound of vanilla/FTF's temperate band.")
+                .defineInRange("temperate_min_temperature", -0.15, -1.0, 1.0);
+
+        TEMPERATE_MAX_TEMPERATURE = BUILDER
+                .comment("Maximum climate temperature parameter for FreeTerraForged spawn biomes (-1.0 to 1.0).",
+                        "Default 0.20 is the upper bound of vanilla/FTF's temperate band.")
+                .defineInRange("temperate_max_temperature", 0.20, -1.0, 1.0);
+
+        OVERRIDE_USER_SELECTED_SPAWN = BUILDER
+                .comment("If false, user-selected spawn points (by clicking on the world preview) will not be overriden.")
+                .define("override_user_selected_spawn", false);
+
+        BUILDER.pop();
 
         SPEC = BUILDER.build();
     }

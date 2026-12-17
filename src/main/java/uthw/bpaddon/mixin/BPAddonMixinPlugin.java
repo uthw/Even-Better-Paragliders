@@ -37,8 +37,9 @@ public class BPAddonMixinPlugin implements IMixinConfigPlugin {
             return LoadingModList.get().getModFileById("combatroll") != null;
         }
 
-        if (mixinClassName.contains("MixinRat")) {
-            return LoadingModList.get().getModFileById("caverns_and_chasms") != null;
+        // Only load FreeTerraForged mixins if freeterraforged is installed
+        if (mixinClassName.contains("MixinFTF")) {
+            return LoadingModList.get().getModFileById("freeterraforged") != null;
         }
 
         return true;
